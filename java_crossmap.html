@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Cross Reference Map | Tom Sum</title>
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html#portfolio"><i class="fa fa-arrow-left"></i> Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-section hero-section--compact">
+    <div class="container">
+      <div class="hero-center">
+        <div class="hero-eyebrow">
+          <i class="fa fa-code"></i>
+          <span>Data Structures &amp; Algorithms · Java 17</span>
+        </div>
+        <h1 class="hero-title">Java Cross Reference Map</h1>
+        <p class="hero-subtitle">
+          Static Java source analyzer built with custom ordered LinkedLists, a polymorphic Comparator pattern, and regex tokenization to index every identifier and its line occurrences.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill"><i class="fa fa-coffee"></i> Java 17</span>
+          <span class="hero-pill"><i class="fa fa-link"></i> Custom LinkedList</span>
+          <span class="hero-pill"><i class="fa fa-sort-alpha-asc"></i> Comparator Pattern</span>
+          <span class="hero-pill"><i class="fa fa-filter"></i> Regex Tokenizer</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="assets/download/crossmap-source.zip" download="CrossMap-Source.zip" class="btn btn-primary">
+            <i class="fa fa-download"></i> Download Source Code (.zip)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Architecture</span>
+        <h2 class="section-title">System Architecture &amp; Pipeline</h2>
+      </div>
+
+      <div class="media-grid-2" style="margin-bottom: 32px;">
+        <div class="code-card" style="margin-bottom:0;">
+          <h3>Core Components</h3>
+          <ul class="feature-list">
+            <li><strong>Comparator Interface</strong> — Generic comparison contract for polymorphic sorting</li>
+            <li><strong>StringComparator</strong> — Natural case-sensitive ASCII ordering via <code>compareTo()</code></li>
+            <li><strong>CrossReference Driver</strong> — Regex tokenizer, 67-keyword filter &amp; report printer</li>
+            <li><strong>LinkedList</strong> — Custom sorted singly-linked list with deduplicating insertion</li>
+            <li><strong>IdentifierNode</strong> — Identifier payload paired with nested line-number LinkedList</li>
+          </ul>
+        </div>
+
+        <div class="code-card" style="margin-bottom:0;">
+          <h3>Execution Flow</h3>
+          <pre><code class="language-java">// Processing Pipeline:
+1. Read Java source file line by line
+2. Tokenize via regex (handles strings &amp; operators)
+3. Validate Java identifier syntax &amp; exclude 67 keywords
+4. Insert into sorted LinkedList of IdentifierNodes
+5. Emit formatted cross-reference index report</code></pre>
+        </div>
+      </div>
+
+      <article class="code-card">
+        <h3>Comparator Interface &amp; StringComparator</h3>
+        <div class="callout">
+          Defines a generic comparison contract implemented by <code>StringComparator</code> for O(1) string ordering comparisons.
+        </div>
+        <pre><code class="language-java">public interface Comparator {
+    boolean isEqualTo(Object item1, Object item2);
+    boolean isLessThan(Object item1, Object item2);
+    boolean isLessThanOrEqualTo(Object item1, Object item2);
+    boolean isGreaterThan(Object item1, Object item2);
+    boolean isGreaterThanOrEqualTo(Object item1, Object item2);
+}
+
+public class StringComparator implements Comparator {
+    public boolean isEqualTo(Object item1, Object item2) {
+        return ((String) item1).compareTo((String) item2) == 0;
+    }
+    // isLessThan / isGreaterThan delegate similarly to compareTo()
+}</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>CrossReference Driver &amp; Sorted LinkedList Insertion</h3>
+        <div class="callout">
+          <strong>Key Features:</strong> Regex tokenization, 67 reserved Java keyword filtering, ordered insertion with duplicate line-number appending in O(1) tail time.
+        </div>
+        <pre><code class="language-java">public void insertIdentifierInOrder(String identifier, int lineNumber) {
+    while (current != null &amp;&amp; comparator.isLessThan(
+        ((IdentifierNode) current.data).identifier, identifier)) {
+        prev = current;
+        current = current.next;
+    }
+    // Append lineNumber if duplicate identifier; otherwise insert new IdentifierNode
+}
+
+public class IdentifierNode {
+    public String identifier;
+    public LinkedList lineNumbers;
+
+    public void addLineNumber(int lineNumber) {
+        lineNumbers.addToTail(lineNumber);
+    }
+}</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>Complexity Analysis &amp; Sample Output</h3>
+        <div class="media-grid-2" style="margin-top:16px;">
+          <div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Operation</th><th>Time</th><th>Space</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tokenization</td><td>O(n)</td><td>O(m)</td></tr>
+                <tr><td>Ordered List Insertion</td><td>O(n&sup2;)</td><td>O(n)</td></tr>
+                <tr><td>Report Generation</td><td>O(n)</td><td>O(1)</td></tr>
+              </tbody>
+            </table>
+            <div class="callout" style="margin-top:16px;">
+              <strong>Optimization Potential:</strong>
+              <ul>
+                <li>Replace LinkedList with a Balanced BST (<code>TreeMap</code>) for O(log n) sorted insertions</li>
+                <li>Use a HashMap for O(1) identifier lookup before final sorting</li>
+                <li>Parallelize line tokenization via Java Streams for large files</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <pre><code class="language-java">SOURCE FILE: Test.java
+0002 | public class Test {
+0004 |     public static void main(String[] args) {
+0005 |         int count = 10;
+0006 |         System.out.println("Count: " + count);
+0007 |     }
+0008 | }
+
+Cross Map Reference :-
+String:  [ 4 ]
+System:  [ 6 ]
+Test:    [ 2 ]
+args:    [ 4 ]
+count:   [ 5 6 ]
+main:    [ 4 ]
+out:     [ 6 ]
+println: [ 6 ]
+
+Total identifier(s) extracted: 9</code></pre>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — Java Cross Reference Map</p>
+      <div class="footer-links">
+        <a href="index.html#portfolio"><i class="fa fa-th-large"></i> Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>

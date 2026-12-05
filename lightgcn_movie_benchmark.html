@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LightGCN vs. CF Movie Benchmark — GNN Research &amp; Web App | Tom Sum</title>
+  <meta name="description" content="Comparative benchmark of LightGCN, NGCF, Truncated SVD, MF-BPR, Cosine Similarity, and Popularity across MovieLens 100K &amp; 1M with an interactive bilingual Flask web app.">
+
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <!-- ===== Navigation ===== -->
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li>
+          <a href="https://github.com/tomSum3345678/lightgcn-vs-cf-movie-benchmark"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="nav-pill-soft">
+            <i class="fa fa-github"></i> GitHub Repo
+          </a>
+        </li>
+        <li>
+          <a href="index.html#portfolio">
+            <i class="fa fa-arrow-left"></i> Back to Portfolio
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <i class="fa fa-share-alt"></i>
+            <span>COMP4330SEF Group Leader · GNN Research &amp; Flask App</span>
+          </div>
+          <h1 class="hero-title">LightGCN vs. CF Movie Benchmark</h1>
+          <p class="hero-subtitle">
+            A multi-seed empirical study of Graph Neural Networks vs. traditional Collaborative Filtering across MovieLens scales (100K &amp; 1M), paired with the bilingual <strong>CINEGRAPH</strong> interactive benchmarking web app.
+          </p>
+
+          <div class="hero-pills">
+            <span class="hero-pill"><i class="fa fa-fire"></i> PyTorch &amp; PyG</span>
+            <span class="hero-pill"><i class="fa fa-project-diagram fa-sitemap"></i> LightGCN · NGCF · SVD · MF-BPR</span>
+            <span class="hero-pill"><i class="fa fa-flask"></i> Flask &amp; Chart.js</span>
+            <span class="hero-pill"><i class="fa fa-film"></i> MovieLens 100K &amp; 1M</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="https://github.com/tomSum3345678/lightgcn-vs-cf-movie-benchmark"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-dark">
+              <i class="fa fa-github"></i> View on GitHub
+            </a>
+            <a href="#results" class="btn btn-primary">
+              <i class="fa fa-bar-chart"></i> Benchmark Results
+            </a>
+            <a href="https://colab.research.google.com/drive/1S5cNzFLCl_03RhHe_FiY_M2j6X7UzPFg?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-ghost">
+              <i class="fa fa-external-link"></i> Colab (1M)
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="hero-preview-single">
+            <img src="assets/images/portfolio/lightgcn/webapp_demo.png"
+                 alt="CINEGRAPH bilingual Flask web app comparing LightGCN and Truncated SVD live"
+                 data-lightbox>
+          </div>
+          <div class="hero-preview-caption">
+            <span><span class="caption-dot"></span> CINEGRAPH Live 4-Model Web App</span>
+            <span><i class="fa fa-bolt"></i> ~0.13 ms Precomputed Inference</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Overview & Highlights ===== -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Overview</span>
+        <h2 class="section-title">Research Motivation &amp; Scope</h2>
+      </div>
+
+      <div class="overview-card">
+        <p>
+          While Graph Neural Networks such as <strong>LightGCN</strong> are widely regarded as state-of-the-art for collaborative filtering, recent studies have questioned whether graph architectures truly outperform tuned classical matrix factorization on movie benchmarks — and whether accuracy comes at the cost of recommendation diversity.
+          We designed a rigorous, multi-seed (<code>[16, 42, 2026]</code>) chronological <strong>Leave-One-Out (LOO)</strong> full-catalog evaluation across <strong>MovieLens Latest-Small, 100K, and 1M</strong> on NVIDIA T4 GPUs, paired with a decoupled bilingual Flask web platform for live inspection.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-cubes"></i></div>
+          <div class="highlight-text">
+            <h4>6 Models Benchmarked</h4>
+            <p>LightGCN (Original &amp; Improved), NGCF, Truncated SVD, MF-BPR, Cosine &amp; Popularity</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-database"></i></div>
+          <div class="highlight-text">
+            <h4>Up to 1M Ratings</h4>
+            <p>Full-catalog ranking across 942 (100K) and 6,035 (1M) active users with paired t-tests</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-bolt"></i></div>
+          <div class="highlight-text">
+            <h4>2&times; Faster than NGCF</h4>
+            <p>2,006s vs. 3,911s training on 1M and 0.0014 ms/user batch inference</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-globe"></i></div>
+          <div class="highlight-text">
+            <h4>CINEGRAPH Web App</h4>
+            <p>Bilingual (EN / 繁中) Flask UI with live hit checks &amp; cold-start sandbox</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Key Findings ===== -->
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Empirical Findings</span>
+        <h2 class="section-title">Key Research Findings</h2>
+      </div>
+
+      <div class="features-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa fa-trophy"></i></div>
+          <h3>1. Full-Catalog Ranking Across Density Scales</h3>
+          <p>
+            Under strict full-catalog evaluation (masking seen items with <code>-&infin;</code>), <strong>LightGCN</strong> leads on sparse MovieLens 100K (<strong>NDCG@10 = 0.0679</strong>), while classical <strong>Truncated SVD</strong> edges out LightGCN on denser 1M data (<strong>0.0408 vs. 0.0396</strong>), with both significantly beating MF-BPR (<em>p</em> &lt; 0.001).
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--emerald"><i class="fa fa-tachometer"></i></div>
+          <h3>2. LightGCN vs. NGCF Efficiency &amp; Accuracy</h3>
+          <p>
+            Eliminating non-linear activations and feature transformation matrices allows LightGCN to beat NGCF in accuracy across every scale while cutting MovieLens 1M training time nearly in half (<strong>2,006s vs. 3,911s</strong>) and halving per-user inference latency.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--orange"><i class="fa fa-layer-group fa-bars"></i></div>
+          <h3>3. Empirical Proof of GNN Over-Smoothing</h3>
+          <p>
+            Layer depth ablation (1 to 4 layers) shows ranking accuracy peaking at <strong>3 layers</strong> (0.0684 on 100K; 0.0404 on 1M), while <strong>Intra-List Diversity (ILD@10)</strong> monotonically declines on 1M from <strong>0.7286</strong> (1 layer) down to <strong>0.7128</strong> (4 layers).
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--indigo"><i class="fa fa-random"></i></div>
+          <h3>4. In-Batch Diversity Regularization</h3>
+          <p>
+            Adding an in-batch positive embedding cosine similarity penalty (&lambda;<sub>div</sub> = 0.1) expands <strong>Catalog Coverage@10</strong> from <strong>29.03% &rarr; 34.44%</strong> on 100K and <strong>41.57% &rarr; 44.73%</strong> on 1M, effectively curbing popularity bias.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Benchmark Tables & Charts ===== -->
+  <section id="results" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Quantitative Evaluation</span>
+        <h2 class="section-title">Benchmark Results &amp; Visualizations</h2>
+        <p class="section-lead">
+          Evaluated across 3 random seeds (<code>16, 42, 2026</code>) on chronological Leave-One-Out splits (positive feedback &ge; 4 stars). Click any chart to zoom.
+        </p>
+      </div>
+
+      <article class="code-card">
+        <h3>MovieLens 100K (942 Users · 1,427 Items)</h3>
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Precision@10</th>
+                <th>Recall@10</th>
+                <th>NDCG@10</th>
+                <th>ILD@10</th>
+                <th>Coverage@10</th>
+                <th>Train Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>LightGCN (Improved, &lambda;=0.1)</strong></td><td><strong>0.0140</strong></td><td><strong>0.1402</strong></td><td><strong>0.0689</strong></td><td>0.7678</td><td>34.44%</td><td>23.55s</td></tr>
+              <tr><td><strong>LightGCN (Original)</strong></td><td>0.0138</td><td>0.1381</td><td>0.0679</td><td>0.7737</td><td>29.03%</td><td>22.34s</td></tr>
+              <tr><td>Truncated SVD</td><td>0.0114</td><td>0.1136</td><td>0.0621</td><td>0.7919</td><td>27.96%</td><td>0.10s</td></tr>
+              <tr><td>MF-BPR</td><td>0.0118</td><td>0.1183</td><td>0.0595</td><td>0.7944</td><td><strong>40.59%</strong></td><td>11.84s</td></tr>
+              <tr><td>NGCF</td><td>0.0124</td><td>0.1237</td><td>0.0593</td><td>0.7809</td><td>26.56%</td><td>34.51s</td></tr>
+              <tr><td>Cosine Similarity</td><td>0.0112</td><td>0.1122</td><td>0.0566</td><td><strong>0.8034</strong></td><td>5.23%</td><td>0.20s</td></tr>
+              <tr><td>Popularity</td><td>0.0082</td><td>0.0820</td><td>0.0412</td><td>0.7807</td><td>3.80%</td><td>0.01s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="code-card">
+        <h3>MovieLens 1M (6,035 Users · 3,525 Items)</h3>
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Precision@10</th>
+                <th>Recall@10</th>
+                <th>NDCG@10</th>
+                <th>ILD@10</th>
+                <th>Coverage@10</th>
+                <th>Train Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Truncated SVD</strong></td><td><strong>0.0083</strong></td><td><strong>0.0829</strong></td><td><strong>0.0408</strong></td><td>0.7494</td><td>19.86%</td><td>0.50s</td></tr>
+              <tr><td><strong>LightGCN (Original)</strong></td><td>0.0081</td><td>0.0811</td><td>0.0396</td><td>0.7185</td><td>41.57%</td><td>2,006.29s</td></tr>
+              <tr><td>LightGCN (Improved, &lambda;=0.1)</td><td>0.0075</td><td>0.0746</td><td>0.0364</td><td>0.7082</td><td>44.73%</td><td>2,013.16s</td></tr>
+              <tr><td>NGCF</td><td>0.0068</td><td>0.0684</td><td>0.0333</td><td>0.7328</td><td>41.79%</td><td>3,911.31s</td></tr>
+              <tr><td>MF-BPR</td><td>0.0062</td><td>0.0624</td><td>0.0302</td><td>0.7352</td><td><strong>58.75%</strong></td><td>119.20s</td></tr>
+              <tr><td>Cosine Similarity</td><td>0.0050</td><td>0.0497</td><td>0.0242</td><td><strong>0.7860</strong></td><td>3.12%</td><td>11.63s</td></tr>
+              <tr><td>Popularity</td><td>0.0041</td><td>0.0409</td><td>0.0192</td><td>0.7774</td><td>2.96%</td><td>0.01s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="media-grid-2">
+        <div class="media-card">
+          <h3>MovieLens 100K — Baseline Comparison</h3>
+          <img src="assets/images/portfolio/lightgcn/ml100k_baseline.png" alt="MovieLens 100K Baseline Comparison" data-lightbox style="border-radius:10px; cursor:zoom-in;">
+        </div>
+        <div class="media-card">
+          <h3>MovieLens 1M — Baseline Comparison</h3>
+          <img src="assets/images/portfolio/lightgcn/ml1m_baseline.png" alt="MovieLens 1M Baseline Comparison" data-lightbox style="border-radius:10px; cursor:zoom-in;">
+        </div>
+        <div class="media-card">
+          <h3>Accuracy vs. Diversity Trade-off (1M)</h3>
+          <img src="assets/images/portfolio/lightgcn/ml1m_scatter.png" alt="Accuracy vs Diversity Scatter Plot on MovieLens 1M" data-lightbox style="border-radius:10px; cursor:zoom-in;">
+        </div>
+        <div class="media-card">
+          <h3>Training Time Log-Comparison (1M)</h3>
+          <img src="assets/images/portfolio/lightgcn/ml1m_time.png" alt="Training Time Comparison on MovieLens 1M" data-lightbox style="border-radius:10px; cursor:zoom-in;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Interactive Flask Web App ===== -->
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Live Demo System</span>
+        <h2 class="section-title">CINEGRAPH Interactive Web App</h2>
+        <p class="section-lead">
+          Decoupled bilingual (EN / 繁中 / 雙語) Flask + Chart.js web platform serving live LightGCN, SVD, Cosine, and Popularity comparisons on both 100K and 1M checkpoints.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa fa-columns"></i></div>
+          <h3>4-Model Live Comparison</h3>
+          <p>
+            Compare any pair of LightGCN, SVD, Cosine, and Popularity across all 942 (100K) or 6,035 (1M) users with fair sub-millisecond latency profiling and optional live 3-layer sparse GNN propagation (~3.2 ms).
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--emerald"><i class="fa fa-check-circle"></i></div>
+          <h3>Ground-Truth Hits &amp; Explainability</h3>
+          <p>
+            Automatically highlights held-out <strong>Test / Val Hit</strong> badges (with spoiler toggle and Find Hit Case sampler), embedding-based <em>"Similar to ..."</em> explanations, live ILD@K / Jaccard overlap stats, and IMDb links.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--orange"><i class="fa fa-magic"></i></div>
+          <h3>Zero-Retraining Cold-Start Sandbox</h3>
+          <p>
+            Pick custom movie bundles or search titles to fold unseen preferences directly into the learned embedding space for instant personalized recommendations, backed by REST JSON APIs and shareable URLs.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reproducible Notebooks & Repo ===== -->
+  <section class="page-section">
+    <div class="container">
+      <div class="ack-banner">
+        <div>
+          <h3><i class="fa fa-flask"></i> Reproducible Colab Notebooks &amp; Dataset</h3>
+          <p>
+            All experiments were executed on Google Colab NVIDIA Tesla T4 GPUs with full logs preserved across <strong>MovieLens Latest-Small</strong>, <strong>100K</strong>, and <strong>1M</strong> (GroupLens Research, Harper &amp; Konstan, 2015).
+          </p>
+        </div>
+
+        <div class="repo-box">
+          <div class="repo-box-title">
+            <i class="fa fa-github"></i> Source Code &amp; Notebooks
+          </div>
+          <p class="repo-box-sub">
+            Inspect the PyTorch Geometric training pipeline, Flask app, and Colab notebooks.
+          </p>
+          <div class="repo-links">
+            <a href="https://github.com/tomSum3345678/lightgcn-vs-cf-movie-benchmark"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-dark btn-block">
+              <i class="fa fa-github"></i> lightgcn-vs-cf-movie-benchmark
+            </a>
+            <a href="https://colab.research.google.com/drive/1S5cNzFLCl_03RhHe_FiY_M2j6X7UzPFg?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-accent btn-block">
+              <i class="fa fa-external-link"></i> Colab Notebook — MovieLens 1M
+            </a>
+            <a href="https://colab.research.google.com/drive/1Q7yIX6Z_EYMZXF5nmoG-S7LUMxDJ11w4?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-blue btn-block">
+              <i class="fa fa-external-link"></i> Colab Notebook — MovieLens 100K
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — COMP4330SEF Movie Recommendation Benchmark</p>
+      <div class="footer-links">
+        <a href="https://github.com/tomSum3345678/lightgcn-vs-cf-movie-benchmark" target="_blank" rel="noopener noreferrer">
+          <i class="fa fa-github"></i> GitHub
+        </a>
+        <a href="index.html#portfolio">
+          <i class="fa fa-th-large"></i> Portfolio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>

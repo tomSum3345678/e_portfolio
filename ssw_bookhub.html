@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSW BookHub — Mobile E-Book Store | Tom Sum</title>
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html#portfolio"><i class="fa fa-arrow-left"></i> Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-section hero-section--compact">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <i class="fa fa-book"></i>
+            <span>Mobile App · AI Chatbot</span>
+          </div>
+          <h1 class="hero-title">SSW BookHub</h1>
+          <p class="hero-subtitle">
+            A cross-platform mobile e-book store featuring Supabase real-time order chat, store analytics, and a Unity 3D voice chatbot powered by CantoneseLLM.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill"><i class="fa fa-mobile"></i> React Native</span>
+            <span class="hero-pill"><i class="fa fa-database"></i> Supabase</span>
+            <span class="hero-pill"><i class="fa fa-cube"></i> Unity 3D</span>
+            <span class="hero-pill"><i class="fa fa-microchip"></i> Python (LLM / TTS)</span>
+          </div>
+          <div class="hero-cta-group">
+            <a href="https://drive.google.com/file/d/1ZJTbLXdqPnuKDIFog6x1fE7xzIoOG9Z1/view?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+              <i class="fa fa-external-link"></i> View App Overview &amp; User Guide
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="hero-preview-single">
+            <img src="assets/images/portfolio/ssw_bookhub_thumb.png" alt="SSW BookHub Mobile App Preview" data-lightbox>
+          </div>
+          <div class="hero-preview-caption">
+            <span><span class="caption-dot"></span> Customer &amp; Admin Workflows</span>
+            <span><i class="fa fa-microphone"></i> Voice 3D Assistant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Capabilities</span>
+        <h2 class="section-title">Key Features</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa fa-user"></i></div>
+          <h3>Customer Experience</h3>
+          <ul class="feature-list">
+            <li>Registration &amp; login with reading preference onboarding</li>
+            <li>Category browsing &amp; real-time book search</li>
+            <li>Shopping cart &amp; order placement</li>
+            <li>Payment proof upload (PayMe / WeChat Pay)</li>
+            <li>Order history, status tracking &amp; browsing footprint</li>
+            <li>Book ratings &amp; customer reviews</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--orange"><i class="fa fa-sliders"></i></div>
+          <h3>Admin Console</h3>
+          <ul class="feature-list">
+            <li>Add &amp; edit books with cover image upload</li>
+            <li>Inventory restocking &amp; catalog management</li>
+            <li>Approve payment proofs, ship &amp; update delivery location</li>
+            <li>Sales analytics charts &amp; top-rated book insights</li>
+            <li>Customer purchase history inspection</li>
+            <li>Real-time order chat with customers</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--indigo"><i class="fa fa-comments"></i></div>
+          <h3>Unity 3D AI Chatbot</h3>
+          <ul class="feature-list">
+            <li>Animated Unity 3D avatar with real-time lip-sync</li>
+            <li>End-to-end voice interaction (STT + TTS)</li>
+            <li>Personalized book recommendations based on preferences</li>
+            <li>Powered by CantoneseLLM for natural Q&amp;A</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Architecture</span>
+        <h2 class="section-title">Technical Architecture</h2>
+      </div>
+
+      <div class="arch-split">
+        <div class="arch-img-box">
+          <img src="assets/images/portfolio/ssw_bookhub_arch.png" alt="SSW BookHub System Architecture" data-lightbox>
+        </div>
+
+        <div class="tech-grid" style="grid-template-columns: 1fr;">
+          <div class="tech-card">
+            <div class="tech-badge-icon"><i class="fa fa-mobile"></i></div>
+            <div>
+              <span class="tech-category">Frontend</span>
+              <h4>React Native</h4>
+              <p>Cross-platform mobile app (iOS / Android / Web) with responsive Chinese UI.</p>
+            </div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-badge-icon"><i class="fa fa-database"></i></div>
+            <div>
+              <span class="tech-category">Backend &amp; Realtime</span>
+              <h4>Supabase (PostgreSQL + WebSocket)</h4>
+              <p>Authentication, file storage, database, and live subscriptions for order status updates &amp; chat.</p>
+            </div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-badge-icon"><i class="fa fa-cube"></i></div>
+            <div>
+              <span class="tech-category">3D &amp; AI Services</span>
+              <h4>Unity 3D + Python (CantoneseLLM / TTS)</h4>
+              <p>Lip-synced 3D assistant integrated with a Python AI service for Cantonese Q&amp;A and speech synthesis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — SSW BookHub Project</p>
+      <div class="footer-links">
+        <a href="index.html#portfolio"><i class="fa fa-th-large"></i> Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>

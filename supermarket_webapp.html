@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supermarket Web Application | Tom Sum</title>
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li>
+          <a href="https://github.com/tomSum3345678/COMP3810SEF-Group11" target="_blank" rel="noopener noreferrer" class="nav-pill-soft">
+            <i class="fa fa-github"></i> GitHub Repo
+          </a>
+        </li>
+        <li><a href="index.html#portfolio"><i class="fa fa-arrow-left"></i> Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-section hero-section--compact">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <i class="fa fa-shopping-cart"></i>
+            <span>COMP3810SEF Group 11 · Full-Stack Web App</span>
+          </div>
+          <h1 class="hero-title">Supermarket Web Application</h1>
+          <p class="hero-subtitle">
+            Comprehensive product &amp; cart management platform built with Node.js, Express, MongoDB Atlas, Passport.js OAuth 2.0, and server-side EJS views.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill"><i class="fa fa-server"></i> Node.js &amp; Express</span>
+            <span class="hero-pill"><i class="fa fa-database"></i> MongoDB Atlas</span>
+            <span class="hero-pill"><i class="fa fa-lock"></i> Passport.js OAuth 2.0</span>
+            <span class="hero-pill"><i class="fa fa-cloud"></i> Render</span>
+          </div>
+          <div class="hero-cta-group">
+            <a href="https://github.com/tomSum3345678/COMP3810SEF-Group11"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-dark">
+              <i class="fa fa-github"></i> View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="hero-preview-single">
+            <img src="assets/images/portfolio/supermarket_thumb.png" alt="Supermarket Web Application Preview" data-lightbox>
+          </div>
+          <div class="hero-preview-caption">
+            <span><span class="caption-dot"></span> Cloud Hosted on Render</span>
+            <span><i class="fa fa-key"></i> Role-Based USER / STAFF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Capabilities</span>
+        <h2 class="section-title">Key Features</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--indigo"><i class="fa fa-lock"></i></div>
+          <h3>Authentication &amp; RBAC</h3>
+          <ul class="feature-list">
+            <li>Google OAuth 2.0 &amp; Local Strategy via Passport.js</li>
+            <li>Role-based access control (USER / STAFF)</li>
+            <li>Persistent session management backed by MongoDB store</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--orange"><i class="fa fa-shopping-bag"></i></div>
+          <h3>Product &amp; Cart Management</h3>
+          <ul class="feature-list">
+            <li>Full CRUD product catalog for staff administrators</li>
+            <li>Keyword search, category filtering &amp; pagination</li>
+            <li>Dynamic shopping cart with quantity updates</li>
+            <li>Checkout &amp; PDF-ready invoice generation</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--teal"><i class="fa fa-exchange"></i></div>
+          <h3>RESTful APIs</h3>
+          <ul class="feature-list">
+            <li>Product endpoints (GET, POST, PUT, DELETE)</li>
+            <li>Cart APIs supporting guest &amp; logged-in sessions</li>
+            <li>Search &amp; filter query endpoints</li>
+            <li>Documented with reproducible curl examples</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Architecture</span>
+        <h2 class="section-title">Technical Architecture</h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-server"></i></div>
+          <div>
+            <span class="tech-category">Backend</span>
+            <h4>Node.js + Express</h4>
+            <p>Modular RESTful API server with separated route controllers, validation, and auth middleware.</p>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-database"></i></div>
+          <div>
+            <span class="tech-category">Database</span>
+            <h4>MongoDB Atlas</h4>
+            <p>Cloud NoSQL database storing users, products, shopping carts, and role permissions.</p>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-shield"></i></div>
+          <div>
+            <span class="tech-category">Authentication</span>
+            <h4>Passport.js</h4>
+            <p>Supports both Google OAuth 2.0 and local credentials with MongoDB session persistence.</p>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-window-maximize"></i></div>
+          <div>
+            <span class="tech-category">Frontend &amp; Deployment</span>
+            <h4>EJS Templates &amp; Render</h4>
+            <p>Server-side rendered product catalog, cart, and invoices deployed on Render with environment secrets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — COMP3810SEF Group 11 Project</p>
+      <div class="footer-links">
+        <a href="https://github.com/tomSum3345678/COMP3810SEF-Group11" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"></i> GitHub</a>
+        <a href="index.html#portfolio"><i class="fa fa-th-large"></i> Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>

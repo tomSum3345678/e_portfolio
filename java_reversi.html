@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Reversi / Othello Implementation | Tom Sum</title>
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html#portfolio"><i class="fa fa-arrow-left"></i> Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-section hero-section--compact">
+    <div class="container">
+      <div class="hero-center">
+        <div class="hero-eyebrow">
+          <i class="fa fa-gamepad"></i>
+          <span>Board Game Engine · Java</span>
+        </div>
+        <h1 class="hero-title">Java Reversi / Othello</h1>
+        <p class="hero-subtitle">
+          Configurable N&times;N console implementation of Reversi featuring 8-direction flanking validation, automatic turn skipping, continuous piece flipping, and score tallying.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill"><i class="fa fa-coffee"></i> Java</span>
+          <span class="hero-pill"><i class="fa fa-th"></i> 2D Array Engine</span>
+          <span class="hero-pill"><i class="fa fa-compass"></i> 8-Direction Traversal</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="assets/download/Reversi.zip" download="Reversi.zip" class="btn btn-primary">
+            <i class="fa fa-download"></i> Download Source Code (.zip)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Architecture</span>
+        <h2 class="section-title">Game Structure &amp; Core Code</h2>
+      </div>
+
+      <article class="code-card">
+        <h3>Program Structure</h3>
+        <pre><code class="language-java">Reversi
+├── main()              // Board size input &amp; center piece setup
+├── createBoard()       // Formatted row/column grid renderer
+├── startPlaying()      // Turn loop, pass detection &amp; input validation
+├── CheckInvalidMove()  // 8-direction flanking validation
+├── PlayerCannotMove()  // Exhaustive legal-move scan
+├── flip()              // Continuous opponent piece flipping
+└── winLoseDraw()       // Final score tally &amp; winner declaration</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>1. Dynamic N&times;N Board Initialization</h3>
+        <div class="callout">
+          Accepts any even board dimension &ge; 4 and places the four initial Black (1) and White (2) pieces symmetrically at the center.
+        </div>
+        <pre><code class="language-java">int[][] board = new int[size][size];
+int middle = size / 2;
+board[middle - 1][middle - 1] = 1; // Black
+board[middle][middle] = 1;         // Black
+board[middle - 1][middle] = 2;     // White
+board[middle][middle - 1] = 2;     // White</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>2. Main Game Loop &amp; Turn Management</h3>
+        <div class="callout">
+          Detects blocked turns automatically, ends the match when neither player has a valid move, validates coordinate bounds &amp; occupancy, and updates the board.
+        </div>
+        <pre><code class="language-java">while (!gameFinishes) {
+    if (PlayerCannotMove(board, currentPlayer)) {
+        currentPlayer = 3 - currentPlayer;
+        if (PlayerCannotMove(board, currentPlayer)) {
+            gameFinishes = true;
+            break;
+        }
+    }
+
+    System.out.printf("\nPlayer '%d' enter position (row col):", currentPlayer);
+    int playerRow = kb.nextInt();
+    int playerCol = kb.nextInt();
+
+    if (playerRow &lt; 0 || playerRow &gt;= board.length ||
+        playerCol &lt; 0 || playerCol &gt;= board.length ||
+        board[playerRow][playerCol] != 0 ||
+        CheckInvalidMove(board, playerRow, playerCol, currentPlayer)) {
+        continue;
+    }
+
+    board[playerRow][playerCol] = currentPlayer;
+    flip(board, playerRow, playerCol, currentPlayer);
+    createBoard(board);
+    currentPlayer = 3 - currentPlayer;
+}
+winLoseDraw(board);</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>3. 8-Direction Flanking Validation &amp; Piece Flipping</h3>
+        <div class="callout">
+          Scans all 8 compass vectors <code>{-1, 0, +1}</code> to confirm at least one opponent piece is bracketed between the placed disc and an existing friendly disc, then flips every bracketed piece.
+        </div>
+        <pre><code class="language-java">int[] dirRows = {-1, -1, -1, 0, 0, 1, 1, 1};
+int[] dirCols = {-1,  0,  1, -1, 1, -1, 0, 1};
+
+for (int i = 0; i &lt; 8; i++) {
+    int r = row + dirRows[i];
+    int c = col + dirCols[i];
+    boolean opponentDetected = false;
+
+    while (r &gt;= 0 &amp;&amp; r &lt; board.length &amp;&amp; c &gt;= 0 &amp;&amp; c &lt; board.length
+           &amp;&amp; board[r][c] == opponent) {
+        opponentDetected = true;
+        r += dirRows[i];
+        c += dirCols[i];
+    }
+
+    if (opponentDetected &amp;&amp; r &gt;= 0 &amp;&amp; r &lt; board.length
+        &amp;&amp; c &gt;= 0 &amp;&amp; c &lt; board.length &amp;&amp; board[r][c] == player) {
+        int flipR = row + dirRows[i];
+        int flipC = col + dirCols[i];
+        while (flipR != r || flipC != c) {
+            board[flipR][flipC] = player;
+            flipR += dirRows[i];
+            flipC += dirCols[i];
+        }
+    }
+}</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>4. Score Tally &amp; Outcome Calculation</h3>
+        <div class="callout">
+          Counts final Black and White pieces across the N&times;N grid and announces the winner or draw.
+        </div>
+        <pre><code class="language-java">int blackScore = 0, whiteScore = 0;
+for (int row = 0; row &lt; board.length; row++) {
+    for (int col = 0; col &lt; board.length; col++) {
+        if (board[row][col] == 1) blackScore++;
+        else if (board[row][col] == 2) whiteScore++;
+    }
+}
+if (blackScore &gt; whiteScore) System.out.println("Black wins.");
+else if (whiteScore &gt; blackScore) System.out.println("White wins.");
+else System.out.println("Draw.");</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — Java Reversi / Othello</p>
+      <div class="footer-links">
+        <a href="index.html#portfolio"><i class="fa fa-th-large"></i> Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>

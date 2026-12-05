@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentiment Analysis Model (VADER) | Tom Sum</title>
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html#portfolio"><i class="fa fa-arrow-left"></i> Back to Portfolio</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-section hero-section--compact">
+    <div class="container">
+      <div class="hero-center">
+        <div class="hero-eyebrow">
+          <i class="fa fa-line-chart"></i>
+          <span>NLP &amp; Machine Learning · Python</span>
+        </div>
+        <h1 class="hero-title">Sentiment Analysis Model (VADER)</h1>
+        <p class="hero-subtitle">
+          Hybrid sentiment classification pipeline combining NLTK VADER lexicon polarity with TF-IDF and Multinomial Naive Bayes on product review datasets — achieving 88% accuracy and 0.87 F1-score.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill"><i class="fa fa-code"></i> Python</span>
+          <span class="hero-pill"><i class="fa fa-comment-o"></i> NLTK &amp; VADER</span>
+          <span class="hero-pill"><i class="fa fa-cogs"></i> Scikit-learn</span>
+          <span class="hero-pill"><i class="fa fa-table"></i> Pandas</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="https://colab.research.google.com/drive/1oYSZC5IX5y2ElSPOr9ItOquMkYi-DLRO?usp=drive_link"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-primary">
+            <i class="fa fa-external-link"></i> Open in Google Colab
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Pipeline Walkthrough</span>
+        <h2 class="section-title">Implementation Stages</h2>
+      </div>
+
+      <article class="code-card">
+        <h3>1. Data Acquisition</h3>
+        <div class="callout">
+          <strong>Dataset Source:</strong> Product reviews CSV downloaded programmatically from Google Drive via <code>gdown</code>.
+        </div>
+        <pre><code class="language-python">!pip install gdown
+import gdown
+
+file_id = '1n7GqTNufneEvgjmnCD26K441tF5bgkcG'
+gdown.download(f'https://drive.google.com/uc?id={file_id}',
+               'Product Review Data.csv',
+               quiet=False)</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>2. Data Loading &amp; Inspection</h3>
+        <div class="callout">
+          <strong>Dataset Structure:</strong> Contains 21 raw features including user ratings, review text, titles, and product metadata.
+        </div>
+        <pre><code class="language-python">import pandas as pd
+
+raw_df = pd.read_csv('Product Review Data.csv')
+print("Initial dataset dimensions:", raw_df.shape)
+print("\nFirst record sample:")
+print(raw_df.iloc[0])</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>3. Data Cleaning</h3>
+        <div class="callout">
+          <strong>Cleaning Steps:</strong> Select relevant text/rating columns, drop missing rows, and standardize column names.
+        </div>
+        <pre><code class="language-python">clean_df = raw_df[['reviews.rating', 'reviews.text', 'reviews.title']]
+clean_df.columns = ['Rating', 'ReviewText', 'ReviewTitle']
+clean_df = clean_df.dropna(subset=['Rating', 'ReviewText'])
+clean_df.to_csv('Cleaned_Product_Review_Data.csv', index=False)</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>4. Text Preprocessing</h3>
+        <div class="callout">
+          <strong>Processing Pipeline:</strong> Strip HTML tags, remove special characters, lowercase text, and filter English stopwords.
+        </div>
+        <pre><code class="language-python">import re
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download('stopwords')
+stop_words = set(stopwords.words('english'))
+
+def preprocess_text(text):
+    text = re.sub(r'&lt;.*?&gt;', '', text)
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+    text = text.lower()
+    return ' '.join([w for w in text.split() if w not in stop_words])
+
+clean_df['CleanText'] = clean_df['ReviewText'].apply(preprocess_text)</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>5. VADER Sentiment Polarity Scoring</h3>
+        <div class="callout">
+          <strong>Hybrid Approach:</strong> Compute VADER compound polarity scores, normalize to <code>[0, 1]</code>, and label binary sentiment targets.
+        </div>
+        <pre><code class="language-python">from nltk.sentiment import SentimentIntensityAnalyzer
+
+nltk.download('vader_lexicon')
+sia = SentimentIntensityAnalyzer()
+
+clean_df['compound'] = clean_df['ReviewText'].apply(
+    lambda x: sia.polarity_scores(x)['compound']
+)
+clean_df['normalized_compound'] = (clean_df['compound'] + 1) / 2
+clean_df['Sentiment'] = clean_df['normalized_compound'].apply(
+    lambda x: 'positive' if x &gt; 0.5 else 'negative'
+)</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>6. Feature Engineering &amp; Model Training</h3>
+        <div class="callout">
+          <strong>Model Architecture:</strong> Multinomial Naive Bayes classifier trained on TF-IDF unigrams (5,000 features) concatenated with normalized VADER scores.
+        </div>
+        <pre><code class="language-python">from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+
+tfidf = TfidfVectorizer(max_features=5000)
+text_features = tfidf.fit_transform(clean_df['CleanText'])
+X = np.hstack((text_features.toarray(),
+               clean_df['normalized_compound'].values.reshape(-1, 1)))
+y = clean_df['Sentiment']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = MultinomialNB()
+model.fit(X_train, y_train)</code></pre>
+      </article>
+
+      <article class="code-card">
+        <h3>7. Model Evaluation &amp; Confusion Matrix</h3>
+        <div class="callout">
+          <strong>Performance Metrics:</strong> 88% Accuracy · 0.87 F1-Score on the held-out 20% test split.
+        </div>
+        <pre><code class="language-python">from sklearn.metrics import classification_report
+
+y_pred = model.predict(X_test)
+print(classification_report(y_test, y_pred))</code></pre>
+        <div id="confusion-matrix" style="width:100%; height:380px; margin-top:20px;"></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — Sentiment Analysis Model</p>
+      <div class="footer-links">
+        <a href="index.html#portfolio"><i class="fa fa-th-large"></i> Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById('confusion-matrix');
+      if (!container || typeof echarts === 'undefined') return;
+      const chart = echarts.init(container);
+      chart.setOption({
+        title: { text: 'Confusion Matrix', left: 'center' },
+        tooltip: { trigger: 'item' },
+        grid: { top: 55, bottom: 70, left: 85, right: 30 },
+        xAxis: { type: 'category', name: 'Predicted', data: ['Negative', 'Positive'] },
+        yAxis: { type: 'category', name: 'Actual', data: ['Negative', 'Positive'] },
+        visualMap: {
+          min: 0,
+          max: 1629,
+          calculable: true,
+          orient: 'horizontal',
+          left: 'center',
+          bottom: 0,
+          inRange: { color: ['#eff6ff', '#2563eb', '#0f2557'] }
+        },
+        series: [{
+          type: 'heatmap',
+          data: [[0, 0, 225], [0, 1, 226], [1, 0, 31], [1, 1, 1629]],
+          label: { show: true, fontWeight: 'bold' }
+        }]
+      });
+      window.addEventListener('resize', function () { chart.resize(); });
+    })();
+  </script>
+</body>
+
+</html>

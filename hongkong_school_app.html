@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong School Info v2.0 — Mobile &amp; Web App | Tom Sum</title>
+  <meta name="description" content="Bilingual Hong Kong school directory built with Expo SDK 54, Expo Router, TypeScript, Zustand 5, and official Education Bureau (EDB) open data.">
+
+  <link rel="shortcut icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+  <!-- ===== Navigation ===== -->
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-dot"></span>
+        <span>TOMSUM</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa fa-bars"></i>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li>
+          <a href="https://github.com/tomSum3345678/MobileProject_SchoolInfoHK"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="nav-pill-soft">
+            <i class="fa fa-github"></i> GitHub Repo
+          </a>
+        </li>
+        <li>
+          <a href="index.html#portfolio">
+            <i class="fa fa-arrow-left"></i> Back to Portfolio
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <i class="fa fa-mobile"></i>
+            <span>v2.0 Modernized · COMP3130SEF Project</span>
+          </div>
+          <h1 class="hero-title">Hong Kong School Info</h1>
+          <p class="hero-subtitle">
+            A modern bilingual directory of 3,468+ Hong Kong schools featuring 6-criteria filtering, offline EDB caching, side-by-side diff comparison, and cross-platform map exploration.
+          </p>
+
+          <div class="hero-pills">
+            <span class="hero-pill"><i class="fa fa-code"></i> Expo SDK 54 &amp; TypeScript</span>
+            <span class="hero-pill"><i class="fa fa-sitemap"></i> Expo Router</span>
+            <span class="hero-pill"><i class="fa fa-database"></i> Zustand 5 + Offline Cache</span>
+            <span class="hero-pill"><i class="fa fa-globe"></i> iOS · Android · Web</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="https://github.com/tomSum3345678/MobileProject_SchoolInfoHK"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-dark">
+              <i class="fa fa-github"></i> View on GitHub
+            </a>
+            <a href="#screenshots" class="btn btn-primary">
+              <i class="fa fa-picture-o"></i> App Screenshots
+            </a>
+            <a href="https://drive.google.com/file/d/1CKQ6_p4DcJfi2bpotsKeFMrjwXdhMrCE/view?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-ghost">
+              <i class="fa fa-file-text-o"></i> Original Course Report
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="hero-preview-phones">
+            <img src="assets/images/portfolio/hk_school_app/explore-light.png"
+                 alt="Explore screen in Light mode (English)"
+                 data-lightbox>
+            <img src="assets/images/portfolio/hk_school_app/explore-dark-zh.png"
+                 alt="Explore screen in Dark mode (Traditional Chinese)"
+                 data-lightbox>
+          </div>
+          <div class="hero-preview-caption">
+            <span><span class="caption-dot"></span> iOS, Android &amp; Web Ready</span>
+            <span><i class="fa fa-moon-o"></i> System / Light / Dark · EN / 繁中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Project Overview ===== -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Overview</span>
+        <h2 class="section-title">Project Overview</h2>
+      </div>
+
+      <div class="overview-card">
+        <p>
+          <strong>Hong Kong School Info</strong> transforms the official <strong>Hong Kong Education Bureau (EDB)</strong> open JSON dataset into a fast, bilingual mobile and web experience for parents, students, and educators.
+          Originally built as a university group project, the codebase was later <strong>fully refactored in v2.0.0</strong> into a strict TypeScript architecture powered by <strong>Expo Router</strong> and <strong>Zustand</strong> — adding multi-dimensional filtering, 24-hour offline caching, difference-highlighted comparisons, and full Web compatibility.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-graduation-cap"></i></div>
+          <div class="highlight-text">
+            <h4>3,468 Official Schools</h4>
+            <p>Deduplicated &amp; normalized live EDB kindergarten, primary, and secondary records</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-mobile"></i></div>
+          <div class="highlight-text">
+            <h4>True Cross-Platform</h4>
+            <p>Runs smoothly on iOS, Android, and Web with platform-specific map components</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-cloud-download"></i></div>
+          <div class="highlight-text">
+            <h4>Offline-First Cache</h4>
+            <p>24h AsyncStorage dataset cache with automatic offline fallback &amp; pull-to-refresh</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon"><i class="fa fa-language"></i></div>
+          <div class="highlight-text">
+            <h4>Instant Bilingual</h4>
+            <p>Typed EN / 繁體中文 dictionary and simultaneous cross-language search index</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== App Screenshots Gallery ===== -->
+  <section id="screenshots" class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">v2.0 Interface</span>
+        <h2 class="section-title">App Screenshots</h2>
+        <p class="section-lead">
+          Click any screenshot to inspect full-size mobile views across light/dark themes, bilingual modes, detail pages, and comparisons.
+        </p>
+      </div>
+
+      <div class="screenshots-grid">
+        <figure class="screenshot-card">
+          <img src="assets/images/portfolio/hk_school_app/explore-light.png"
+               alt="Explore screen in English Light mode"
+               data-lightbox>
+          <figcaption class="screenshot-caption">
+            <strong>Explore (Light)</strong>
+            <span>Search &amp; quick level chips</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screenshot-card">
+          <img src="assets/images/portfolio/hk_school_app/explore-dark-zh.png"
+               alt="Explore screen in Traditional Chinese Dark mode"
+               data-lightbox>
+          <figcaption class="screenshot-caption">
+            <strong>探索頁（深色繁中）</strong>
+            <span>Live badges &amp; dark theme</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screenshot-card">
+          <img src="assets/images/portfolio/hk_school_app/detail-light.png"
+               alt="School detail screen with bilingual name and quick actions"
+               data-lightbox>
+          <figcaption class="screenshot-caption">
+            <strong>School Details</strong>
+            <span>Call, web, directions &amp; info</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screenshot-card">
+          <img src="assets/images/portfolio/hk_school_app/compare-light.png"
+               alt="Side-by-side comparison screen with highlighted differences"
+               data-lightbox>
+          <figcaption class="screenshot-caption">
+            <strong>Compare (2 Schools)</strong>
+            <span>Auto difference highlighting</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screenshot-card">
+          <img src="assets/images/portfolio/hk_school_app/settings-dark.png"
+               alt="Settings screen in Dark mode showing EDB sync status"
+               data-lightbox>
+          <figcaption class="screenshot-caption">
+            <strong>Settings &amp; Sync</strong>
+            <span>Theme, language &amp; cache</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Key Features ===== -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Capabilities</span>
+        <h2 class="section-title">Key Features</h2>
+        <p class="section-lead">
+          Built around real Hong Kong parent and student workflows — from rapid filtering to side-by-side evaluation.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa fa-sliders"></i></div>
+          <h3>Smart Search &amp; 6-Criteria Filters</h3>
+          <p>
+            Multi-token bilingual search across names, districts, addresses, and school numbers, paired with a filter sheet for Level, District, Finance Type, Gender, Session, and Religion.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--orange"><i class="fa fa-balance-scale"></i></div>
+          <h3>Difference-Highlighted Comparison</h3>
+          <p>
+            Compare any two schools side by side with a Difference Highlight toggle, instant slot swap, quick-pick from saved schools, tappable phone/website links, and mini maps.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--teal"><i class="fa fa-map-marker"></i></div>
+          <h3>Interactive Map Explorer</h3>
+          <p>
+            Dedicated Map tab for browsing schools by level and district using native maps on iOS/Android and an OpenStreetMap fallback on Web.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--rose"><i class="fa fa-heart"></i></div>
+          <h3>Offline Saved Shortlist</h3>
+          <p>
+            Dedicated Saved tab with live badge counts, instant search within favorites, animated heart feedback, and offline persistence storing clean school IDs.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--emerald"><i class="fa fa-phone"></i></div>
+          <h3>Native Detail &amp; Quick Actions</h3>
+          <p>
+            Proper Native Stack navigation supporting back gestures/hardware back, displaying both EN &amp; 繁中 names plus one-tap Call, Website, Directions, and Share.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--indigo"><i class="fa fa-moon-o"></i></div>
+          <h3>Adaptive Theme &amp; Bilingual UI</h3>
+          <p>
+            Supports System / Light / Dark modes and instant English / Traditional Chinese switching with a cohesive token-based design system.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== v2.0 Engineering & Refactoring ===== -->
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Engineering</span>
+        <h2 class="section-title">v2.0 Architecture &amp; Refactoring</h2>
+        <p class="section-lead">
+          Key engineering upgrades made when modernizing the original course prototype into a production-ready codebase.
+        </p>
+      </div>
+
+      <div class="methods-grid">
+        <div class="method-card">
+          <span class="method-step">01 · ARCHITECTURE</span>
+          <h3>Expo Router &amp; Strict TypeScript</h3>
+          <p>
+            Replaced a 625-line monolithic JS screen and 5 nested Context providers with file-based Expo Router tabs, native stack routes, and strict TypeScript.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-step">02 · DATA &amp; STATE</span>
+          <h3>Zustand Persistence &amp; EDB Pipeline</h3>
+          <p>
+            Eliminated AsyncStorage startup race conditions, removed state-object mutation bugs, deduplicated EDB school records, and added 24-hour offline caching.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-step">03 · CROSS-PLATFORM</span>
+          <h3>Native &amp; Web Compatibility</h3>
+          <p>
+            Implemented platform-specific map components for native and web, resolved Web bundler compatibility for Zustand v5, replaced deprecated UI APIs, and verified Web &amp; Android builds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Technology Stack ===== -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Tech Stack</span>
+        <h2 class="section-title">Technology Stack</h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-mobile"></i></div>
+          <div>
+            <span class="tech-category">Framework</span>
+            <h4>Expo SDK 54 &amp; React Native 0.81</h4>
+            <p>Unified React 19 codebase targeting iOS, Android (Hermes), and Metro Web.</p>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-code"></i></div>
+          <div>
+            <span class="tech-category">Language &amp; Routing</span>
+            <h4>TypeScript 5.9 &amp; Expo Router 6</h4>
+            <p>Strict static typing with modular path aliases and file-based Bottom Tabs + Native Stack navigation.</p>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-database"></i></div>
+          <div>
+            <span class="tech-category">State &amp; Offline Storage</span>
+            <h4>Zustand 5 &amp; AsyncStorage</h4>
+            <p>Centralized stores for preferences, favorites, compare slots, legacy storage migration, and 24h EDB data cache.</p>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-map-o"></i></div>
+          <div>
+            <span class="tech-category">Maps &amp; UI</span>
+            <h4>React Native Maps, OpenStreetMap &amp; Ionicons</h4>
+            <p>Native map pins on mobile, OpenStreetMap embed on Web, and a lightweight token-driven design system.</p>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-compass"></i></div>
+          <div>
+            <span class="tech-category">Device Integrations</span>
+            <h4>Linking, Share &amp; Safe Area Context</h4>
+            <p>Direct telephone dialing, Apple/Google Maps directions, native/web sharing, and edge-to-edge safe areas.</p>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-badge-icon"><i class="fa fa-file-code-o"></i></div>
+          <div>
+            <span class="tech-category">Open Data Source</span>
+            <h4>Hong Kong EDB JSON Dataset</h4>
+            <p>Official government open data covering 3,468 schools across all 18 districts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Acknowledgements & Links ===== -->
+  <section class="page-section page-section--soft">
+    <div class="container">
+      <div class="ack-banner">
+        <div>
+          <h3><i class="fa fa-handshake-o"></i> Acknowledgements</h3>
+          <p>
+            Special thanks to the <strong>Hong Kong Education Bureau (EDB)</strong> for maintaining open public school location datasets,
+            and to the COMP3130SEF project teammates who collaborated on the initial v1.0 course release.
+          </p>
+        </div>
+
+        <div class="repo-box">
+          <div class="repo-box-title">
+            <i class="fa fa-github"></i> Explore the Project
+          </div>
+          <p class="repo-box-sub">
+            Browse the modernized v2.0 TypeScript source code on GitHub or view the original course report.
+          </p>
+          <div class="repo-links">
+            <a href="https://github.com/tomSum3345678/MobileProject_SchoolInfoHK"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-dark btn-block">
+              <i class="fa fa-github"></i> MobileProject_SchoolInfoHK
+            </a>
+            <a href="https://drive.google.com/file/d/1CKQ6_p4DcJfi2bpotsKeFMrjwXdhMrCE/view?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-accent btn-block">
+              <i class="fa fa-external-link"></i> Original Course Report (Google Drive)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tom SUM Ka On — Hong Kong School Info v2.0</p>
+      <div class="footer-links">
+        <a href="https://github.com/tomSum3345678/MobileProject_SchoolInfoHK" target="_blank" rel="noopener noreferrer">
+          <i class="fa fa-github"></i> GitHub
+        </a>
+        <a href="index.html#portfolio">
+          <i class="fa fa-th-large"></i> Portfolio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+
+</html>
